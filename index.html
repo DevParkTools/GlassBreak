@@ -186,6 +186,7 @@ button.main{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255
 #side .ic,#bSet2 .ic,#bCam2 .ic{width:30px;height:30px}
 #fire .ic{width:64px;height:64px}
 textarea{width:100%;background:#120a30;color:#fff;border:1px solid #8a7ad0;border-radius:10px;padding:8px;font-size:12px;user-select:text;-webkit-user-select:text;word-break:break-all}
+button.main,.week .now,#chest b{animation:none}
 </style>
 </head>
 <body>
@@ -344,15 +345,15 @@ vec2 d=min(vUv,1.-vUv);float e=1.-smoothstep(.0,.085,min(d.x,d.y));
 vec3 ir=.5+.5*cos(6.283*(f*.9+vW.y*.07+vW.x*.05+uTime*.08+vec3(0.,.33,.67)));
 float spec=pow(max(dot(reflect(-v,n),normalize(vec3(.4,.8,.6))),0.),24.);
 float streak=smoothstep(.07,.0,abs(vUv.x+vUv.y-.62))*.35;
-vec3 c=vC*(.42+.3*max(n.y,0.)+.2*max(n.z,0.))+ir*(f*.55+e*.3)+vC*e*.75+spec*1.6+streak;
+vec3 c=vC*(.42+.3*max(n.y,0.)+.2*max(n.z,0.))+ir*(f*.55+e*.3)+vC*e*.4+spec*.6+streak*.4;
 float a=.34+f*.35+e*.5+spec*.5+streak;
-vec3 env=texture2D(tEnv,eq(reflect(-v,n))).rgb;c+=env*(.22+f*.7);a+=dot(env,vec3(.08));
+vec3 env=texture2D(tEnv,eq(reflect(-v,n))).rgb;c+=env*(.1+f*.3);a+=dot(env,vec3(.08));
 int t=int(vT+.5);
 if(t>0){float fl=float(t),col=mod(fl,4.),row=floor(fl/4.),pu=.5+.5*sin(uTime*5.+vW.x+vW.y);
 vec4 tc=texture2D(tTile,vec2((col+clamp(vUv.x,.01,.99))/4.,1.-(row+1.-clamp(vUv.y,.01,.99))/4.));
 float gl=t==13||t==1?.45:t==4||t==5||t==11||t==12?.3:.14;
 if(t==10)c=vC*.4+env*.5;else if(t==1)c=vec3(1.,.72,.2)*(.55+pu*.3)+env*.4;
-vec3 tl=tc.rgb*(1.+gl*pu*1.6)+env*f*.5+spec*.5+e*vC*.35;
+vec3 tl=tc.rgb*(1.+gl*pu*.4)+env*f*.5+spec*.5+e*vC*.35;
 if(t==13)tl+=smoothstep(.12,.0,abs(vUv.x+vUv.y-fract(uTime*.7)*3.+.5))*1.4;
 c=mix(c,tl,tc.a);a=mix(max(a,.6),.97,tc.a);}
 gl_FragColor=vec4(c,clamp(a,0.,1.));}`});
@@ -371,7 +372,7 @@ float a=atan(d.x,-d.z);
 float band=exp(-pow((d.y-.22-.08*sin(a*3.+uTime*.25))*9.,2.));
 c+=tint*band*(.05+.04*sin(a*14.+uTime*.6));
 float tw=step(.55,c.r)*(.25*sin(uTime*3.+a*90.+d.y*140.));
-gl_FragColor=vec4(c*(1.+tw),1.);}`}));
+gl_FragColor=vec4(c*(1.+tw*.2)*.8,1.);}`}));
 scene.add(sky);
 
 const floorMat=new THREE.ShaderMaterial({uniforms:{uTime,uBoom:{value:0},uHue:sky.material.uniforms.uHue,tFloor:{value:tFloor}},
@@ -381,7 +382,7 @@ void main(){vec2 p=vW.xz;vec3 tint=.5+.5*cos(6.283*(uHue+.1+vec3(0.,.33,.67)));
 float r=length(p);vec3 tx=texture2D(tFloor,p/8.).rgb;
 vec3 c=vec3(.012,.008,.035)+tx*(.25+tint*1.5*exp(-r*.07))*exp(-r*.028)+tint*.08*exp(-r*.11);
 float ring=smoothstep(.6,.0,abs(r-10.5-sin(uTime)*.2));c+=tint*ring*.3;
-c+=vec3(1.,.8,.9)*uBoom*exp(-r*.14)*.5;
+c+=vec3(1.,.8,.9)*uBoom*exp(-r*.14)*.1;
 c=mix(c,vec3(.075,.03,.14),smoothstep(30.,90.,r));
 gl_FragColor=vec4(c,1.);}`});
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,400),floorMat);
@@ -390,7 +391,7 @@ floor.rotation.x=-Math.PI/2;scene.add(floor);
 const addMat=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
 const shardGeo=shaded(model('shard'));
 shardGeo.scale(1.15,1.15,1.15);
-const shardMat=addMat(0xffffff);shardMat.opacity=.42;shardMat.vertexColors=true;shardMat.side=THREE.DoubleSide;
+const shardMat=addMat(0xffffff);shardMat.opacity=.28;shardMat.vertexColors=true;shardMat.side=THREE.DoubleSide;
 function makePool(n,geo,mat){
 const mesh=new THREE.InstancedMesh(geo,mat,n);mesh.frustumCulled=false;
 for(let i=0;i<n;i++)mesh.setColorAt(i,tmpC.setRGB(1,1,1));
@@ -471,8 +472,8 @@ float s=pow(max(dot(reflect(-v,n),normalize(vec3(-.3,.8,.5))),0.),18.);
 vec3 env=texture2D(tEnv,eq(reflect(-v,n))).rgb;
 vec3 base=mix(uCol,vC.rgb*(uCol+.45),.45);
 vec3 c=base*(.8+max(n.y,0.)*1.1)+f*uGlow+s*1.4+env*(.45+f*.6)+uGlow*vC.a*3.;
-vec3 ir=.5+.5*cos(6.283*(uTime*1.4+n.y+vec3(0.,.33,.67)));
-c=mix(c,ir*1.5+f+s+env*.6+vC.a*2.,uFever);gl_FragColor=vec4(c,1.);}`;
+vec3 ir=.5+.5*cos(6.283*(uTime*.25+n.y+vec3(0.,.33,.67)));
+c=mix(c,ir*.6+f*.4+s*.4+env*.3+vC.a*.5,uFever);gl_FragColor=vec4(c,1.);}`;
 const NSHOT=5,TR=14;
 const pool=[];
 for(let i=0;i<NSHOT;i++){
@@ -500,16 +501,16 @@ triGeo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2));
 const quad=new THREE.Mesh(triGeo);quad.frustumCulled=false;postScene.add(quad);
 const post=(uniforms,fs)=>new THREE.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position,1.);}`,fragmentShader:fs});
 const trailMat=post({tA:{value:null},tB:{value:null},uK:{value:0}},`uniform sampler2D tA,tB;uniform float uK;varying vec2 vUv;void main(){gl_FragColor=vec4(max(texture2D(tA,vUv).rgb,texture2D(tB,vUv).rgb*uK),1.);}`);
-const brightMat=post({t:{value:null}},`uniform sampler2D t;varying vec2 vUv;void main(){vec3 c=min(texture2D(t,vUv).rgb,vec3(8.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.62,1.25,l),1.);}`);
+const brightMat=post({t:{value:null}},`uniform sampler2D t;varying vec2 vUv;void main(){vec3 c=min(texture2D(t,vUv).rgb,vec3(8.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.95,1.8,l),1.);}`);
 const blurMat=post({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316;c+=(texture2D(t,vUv+d*3.231).rgb+texture2D(t,vUv-d*3.231).rgb)*.07;gl_FragColor=vec4(c,1.);}`);
 const finalMat=post({t:{value:null},b0:{value:blurA[0].texture},b1:{value:blurA[1].texture},b2:{value:blurA[2].texture},uBloom:{value:1},uFlash:{value:0},uChroma:{value:0},uW:{value:new THREE.Vector3(.5,.5,0)},uA:{value:0},uAsp:{value:1},uFev:{value:0},uT:{value:0}},`uniform sampler2D t,b0,b1,b2;uniform float uBloom,uFlash,uChroma,uA,uAsp,uFev,uT;uniform vec3 uW;varying vec2 vUv;
 void main(){vec2 q=vUv-.5;vec3 c;vec2 uv=vUv;
 if(uA>.001){vec2 d=(vUv-uW.xy)*vec2(uAsp,1.);float l=length(d),w=exp(-pow((l-uW.z)*14.,2.))*uA;uv-=d/max(l,.001)*w*.035;c=vec3(0.);}
-if(uChroma>.001){vec2 o=q*uChroma*.018;c=vec3(texture2D(t,uv+o).r,texture2D(t,uv).g,texture2D(t,uv-o).b);}else c=texture2D(t,uv).rgb;
+if(uChroma>.001){vec2 o=q*uChroma*.003;c=vec3(texture2D(t,uv+o).r,texture2D(t,uv).g,texture2D(t,uv-o).b);}else c=texture2D(t,uv).rgb;
 c+=(texture2D(b0,vUv).rgb*.6+texture2D(b1,vUv).rgb*.55+texture2D(b2,vUv).rgb*.55)*uBloom;
-c+=vec3(1.,.93,1.)*uFlash;
-c+=(.5+.5*cos(6.283*(atan(q.y,q.x)/6.283+uT*.7+vec3(0.,.33,.67))))*smoothstep(.12,.5,dot(q,q))*uFev;
-vec3 hi=1.-exp(-max(c-.72,0.)*1.6);c=min(c,vec3(.72))+hi*.28;
+c+=vec3(1.,.93,1.)*uFlash*.15;
+c+=(.5+.5*cos(6.283*(atan(q.y,q.x)/6.283+uT*.7+vec3(0.,.33,.67))))*smoothstep(.12,.5,dot(q,q))*uFev*.12;
+vec3 hi=1.-exp(-max(c-.6,0.)*1.6);c=min(c,vec3(.6))+hi*.2;c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.85);
 c*=1.-dot(q,q)*.45;gl_FragColor=vec4(c,1.);}`);
 function pass(mat,target){quad.material=mat;renderer.setRenderTarget(target);renderer.render(postScene,postCam);}
 
@@ -576,7 +577,7 @@ camYaw+=((slow?.3*(pool[0].x>0?-1:1):0)-camYaw)*Math.min(1,dt*3.5);
 const yaw=baseYaw+camYaw,y=W>H?.25:.46;
 camDir.set(Math.sin(yaw),y,Math.cos(yaw)).normalize();
 camera.position.copy(camDir).multiplyScalar(camD).add(tgt);camera.lookAt(tgt);
-if(shakeA>.001&&opt.shake){camera.position.x+=(Math.random()-.5)*shakeA;camera.position.y+=(Math.random()-.5)*shakeA;}
+if(shakeA>.001&&opt.shake){camera.position.x+=(Math.random()-.5)*shakeA*.35;camera.position.y+=(Math.random()-.5)*shakeA*.35;}
 const z=1+punch+(slow?.1:0);
 camera.zoom+=(z-camera.zoom)*Math.min(1,dt*9);
 camera.updateProjectionMatrix();
@@ -1626,7 +1627,7 @@ input=blurA[i].texture;
 finalMat.uniforms.t.value=src;
 finalMat.uniforms.b1.value=blurA[Math.min(1,Math.max(0,levels-1))].texture;
 finalMat.uniforms.b2.value=blurA[Math.max(0,levels-1)].texture;
-finalMat.uniforms.uBloom.value=levels?.55/(1+Math.min(1.4,glare*.35)):0;
+finalMat.uniforms.uBloom.value=levels?.2/(1+Math.min(1.4,glare*.35)):0;
 finalMat.uniforms.uFlash.value=opt.flash?flashA:0;
 finalMat.uniforms.uChroma.value=opt.flash?chromaA:0;
 pass(finalMat,null);
