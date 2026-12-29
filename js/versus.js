@@ -20,3 +20,5 @@ Versus.setup({
   onExit: () => { paused = false; save = null; goTitle(); }
 });
 Versus.button('', '⚔️ 염소끼리 대전', $('bStart'));
+Versus.rotateTitle($('title'));
+Versus.rotateButton('', $('bCode'));
