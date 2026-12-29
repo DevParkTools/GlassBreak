@@ -58,13 +58,12 @@ camD=hi;
 shiftX=(x0+x1)/2-(mnx+mxx)/2;shiftY=(y0+y1)/2-(mny+mxy)/2;
 }
 function placeCamera(dt){
-const slow=slowT>0;
-camYaw+=((slow?.3*(pool[0].x>0?-1:1):0)-camYaw)*Math.min(1,dt*3.5);
+camYaw=0;
 const yaw=baseYaw+camYaw,y=W>H?.25:.46;
 camDir.set(Math.sin(yaw),y,Math.cos(yaw)).normalize();
 camera.position.copy(camDir).multiplyScalar(camD).add(tgt);camera.lookAt(tgt);
-if(shakeA>.001&&opt.shake){camera.position.x+=(Math.random()-.5)*shakeA*.35;camera.position.y+=(Math.random()-.5)*shakeA*.35;}
-const z=1+punch+(slow?.1:0);
+if(shakeA>.001&&opt.shake){camera.position.x+=(Math.random()-.5)*shakeA*.12;camera.position.y+=(Math.random()-.5)*shakeA*.12;}
+const z=1+punch*.35;
 camera.zoom+=(z-camera.zoom)*Math.min(1,dt*9);
 camera.updateProjectionMatrix();
 camera.projectionMatrix.elements[8]-=shiftX*camera.zoom;camera.projectionMatrix.elements[9]-=shiftY*camera.zoom;

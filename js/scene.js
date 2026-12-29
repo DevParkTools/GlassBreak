@@ -185,14 +185,13 @@ const post=(uniforms,fs)=>new THREE.ShaderMaterial({uniforms,depthTest:false,dep
 const trailMat=post({tA:{value:null},tB:{value:null},uK:{value:0}},`uniform sampler2D tA,tB;uniform float uK;varying vec2 vUv;void main(){gl_FragColor=vec4(max(texture2D(tA,vUv).rgb,texture2D(tB,vUv).rgb*uK),1.);}`);
 const brightMat=post({t:{value:null}},`uniform sampler2D t;varying vec2 vUv;void main(){vec3 c=min(texture2D(t,vUv).rgb,vec3(8.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.95,1.8,l),1.);}`);
 const blurMat=post({t:{value:null},d:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316;c+=(texture2D(t,vUv+d*3.231).rgb+texture2D(t,vUv-d*3.231).rgb)*.07;gl_FragColor=vec4(c,1.);}`);
-const finalMat=post({t:{value:null},b0:{value:blurA[0].texture},b1:{value:blurA[1].texture},b2:{value:blurA[2].texture},uBloom:{value:1},uFlash:{value:0},uChroma:{value:0},uW:{value:new THREE.Vector3(.5,.5,0)},uA:{value:0},uAsp:{value:1},uFev:{value:0},uT:{value:0},uRad:{value:0},uRc:{value:new THREE.Vector2(.5,.5)}},`uniform sampler2D t,b0,b1,b2;uniform vec2 uRc;uniform float uRad,uBloom,uFlash,uChroma,uA,uAsp,uFev,uT;uniform vec3 uW;varying vec2 vUv;
+const finalMat=post({t:{value:null},b0:{value:blurA[0].texture},b1:{value:blurA[1].texture},b2:{value:blurA[2].texture},uBloom:{value:1},uFlash:{value:0},uChroma:{value:0},uW:{value:new THREE.Vector3(.5,.5,0)},uA:{value:0},uAsp:{value:1},uFev:{value:0},uT:{value:0}},`uniform sampler2D t,b0,b1,b2;uniform float uBloom,uFlash,uChroma,uA,uAsp,uFev,uT;uniform vec3 uW;varying vec2 vUv;
 void main(){vec2 q=vUv-.5;vec3 c;vec2 uv=vUv;
-if(uA>.001){vec2 d=(vUv-uW.xy)*vec2(uAsp,1.);float l=length(d),w=exp(-pow((l-uW.z)*14.,2.))*uA;uv-=d/max(l,.001)*w*.035;c=vec3(0.);}
+if(uA>.001){vec2 d=(vUv-uW.xy)*vec2(uAsp,1.);float l=length(d),w=exp(-pow((l-uW.z)*14.,2.))*uA;uv-=d/max(l,.001)*w*.014;c=vec3(0.);}
 if(uChroma>.001){vec2 o=q*uChroma*.003;c=vec3(texture2D(t,uv+o).r,texture2D(t,uv).g,texture2D(t,uv-o).b);}else c=texture2D(t,uv).rgb;
-if(uRad>.03){vec2 rd=vUv-uRc;vec2 s=rd*uRad*smoothstep(.06,.5,length(rd))*.024;for(int i=1;i<8;i++)c+=texture2D(t,uv-s*float(i)).rgb;c*=.125;}
 c+=(texture2D(b0,vUv).rgb*.6+texture2D(b1,vUv).rgb*.55+texture2D(b2,vUv).rgb*.55)*uBloom;
 c+=vec3(1.,.93,1.)*uFlash*.15;
-c+=(.5+.5*cos(6.283*(atan(q.y,q.x)/6.283+uT*.7+vec3(0.,.33,.67))))*smoothstep(.12,.5,dot(q,q))*uFev*.12;
+c+=vec3(1.,.6,.2)*smoothstep(.12,.5,dot(q,q))*uFev*.14;
 vec3 hi=1.-exp(-max(c-.82,0.)*1.6);c=min(c,vec3(.82))+hi*.18;
 c*=1.-dot(q,q)*.2;gl_FragColor=vec4(c,1.);}`);
 function pass(mat,target){quad.material=mat;renderer.setRenderTarget(target);renderer.render(postScene,postCam);}

@@ -73,7 +73,7 @@ updateVisual(sim);
 shakeA*=Math.exp(-dt*6);punch*=Math.exp(-dt*5);flashA*=Math.exp(-dt*9);chromaA*=Math.exp(-dt*4);boomA*=Math.exp(-dt*3);
 floorMat.uniforms.uBoom.value=opt.flash?boomA:0;
 glare*=Math.exp(-dt*3);
-trailK+=((slowT>0?.8:0)-trailK)*Math.min(1,dt*8);
+trailK=0;
 }
 
 let hudScore=-1,hudPct=-1,hudBalls=-1,hudGauge=-1,hudLv=-1;
@@ -110,9 +110,7 @@ finalMat.uniforms.t.value=src;
 finalMat.uniforms.b1.value=blurA[Math.min(1,Math.max(0,levels-1))].texture;
 finalMat.uniforms.b2.value=blurA[Math.max(0,levels-1)].texture;
 finalMat.uniforms.uBloom.value=levels?.2/(1+Math.min(1.4,glare*.35)):0;
-finalMat.uniforms.uFlash.value=opt.flash?flashA:0;
-finalMat.uniforms.uChroma.value=opt.flash?chromaA:0;
-finalMat.uniforms.uRad.value=opt.flash&&tier<2&&GFX.on?Math.max(boomA*.6,slowT>0?.4:0,chromaA*.35):0;
+finalMat.uniforms.uFlash.value=opt.flash?flashA*.5:0;
 pass(finalMat,null);
 }
 
