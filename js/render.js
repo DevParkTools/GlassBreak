@@ -114,16 +114,12 @@ finalMat.uniforms.uChroma.value=opt.flash?chromaA:0;
 pass(finalMat,null);
 }
 
-let last=0,fAcc=0,fN=0,warm=2,titleT=0;
+let last=0,titleT=0;
 function frame(now){
 requestAnimationFrame(frame);
 const raw=last?(now-last)/1000:1/60;last=now;
 if(shooting)return;
 const dt=Math.min(.05,raw);
-if(!document.hidden&&raw<.25){
-if(warm>0)warm-=raw;
-else{fAcc+=raw;fN++;if(fAcc>2){if(fAcc/fN>1/50&&tier<3){tier++;resize();warm=1;}fAcc=0;fN=0;}}
-}
 if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;}
 stepHooks(dt);
 if(hookT>0){hookT-=dt;if(hookT<=0)$('hook').style.opacity=0;}

@@ -1,6 +1,6 @@
 'use strict';
 const GOLD=13;
-const DPR=Math.min(devicePixelRatio||1,1.5);
+const DPR=Math.min(devicePixelRatio||1,2);
 const fxc=$('fx2d'),g2=fxc.getContext('2d');
 const PN=260,pk=new Uint8Array(PN),px_=new Float32Array(PN),py_=new Float32Array(PN),pvx=new Float32Array(PN),pvy=new Float32Array(PN),pl=new Float32Array(PN),pm=new Float32Array(PN),pci=new Uint8Array(PN),ptx=new Array(PN).fill('');
 let pn=0,fxDirty=false,popT=0,comboShow=0,comboPulse=0,announced=0,introT=-1,waveA=0,waveR=0,vibT=0,pendingChest=0,coinT=0;

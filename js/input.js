@@ -10,7 +10,7 @@ try{canvas.setPointerCapture(e.pointerId);}catch(err){}
 });
 canvas.addEventListener('pointermove',e=>{
 if(e.pointerId!==dragId||anyShot()||auto)return;
-const S=Math.max(120,Math.min(W,H)*.34),dx=(dsx-e.clientX)/S,dy=(e.clientY-dsy)/S;
+const S=Math.max(120,Math.min(W,H)*.34)/opt.sens,dx=(dsx-e.clientX)/S,dy=(e.clientY-dsy)/S;
 if(!dragMoved&&Math.hypot(dx,dy)<.07)return;
 dragMoved=true;aiming=true;
 pullX=Math.max(-1.2,Math.min(1.2,dx));pullY=Math.max(0,Math.min(1.3,dy));

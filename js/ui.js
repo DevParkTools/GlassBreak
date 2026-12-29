@@ -171,18 +171,14 @@ list.appendChild(row);
 }
 setMode('slots');
 }
-function openSettings(){paused=true;syncTogs();$('settings').classList.remove('hidden');}
-function closeSettings(){paused=false;$('settings').classList.add('hidden');}
-function syncTogs(){for(const b of document.querySelectorAll('.tog'))b.classList.toggle('on',opt[b.dataset.k]);}
-for(const b of document.querySelectorAll('.tog'))b.onclick=()=>{const k=b.dataset.k;opt[k]=!opt[k];store.set('gb_opt',opt);syncTogs();if(master)master.gain.value=opt.snd?.8:0;if(bgmGain)bgmGain.gain.value=opt.mus?.55:0;};
+function openSettings(){DPSettings.open();}
+function closeSettings(){DPSettings.close();}
 function retry(){if(mode==='play'){persist();startStage(level);}}
 
 $('bStart').onclick=()=>{initAudio();openSlots();};
 $('bBack').onclick=()=>setMode('title');
 $('subBack').onclick=()=>subBackFn();
 $('bSet').onclick=$('bSet2').onclick=openSettings;
-$('bClose').onclick=closeSettings;
-$('bCode').onclick=()=>exportSave();
 $('chest').onclick=()=>claimChest();
 $('bHome').onclick=$('bMenu').onclick=goHome;
 $('bRetry').onclick=$('bAgain').onclick=retry;

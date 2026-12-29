@@ -8,6 +8,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #2b2118}
 .panel{background:#fff1cf;color:#2b2118;border:3px solid #2b2118;box-shadow:0 8px 0 #2b211888}
 .item,.week div,.crystal{background:#fff;color:#2b2118;border-color:#2b211855}.item.got,.week .now,#chest,#chest.open,.crystal.got{background:#ffd76a;color:#2b2118;border-color:#2b2118}.item em,.lv button small,#stars{color:#e07a00}
 .tabs button.on,#hud #ballBar button.on,#studio button.on{background:#ffd23a}.meter,.bar{background:#2b211855}.meter i,.bar i{background:linear-gradient(90deg,#ffd23a,#ff5a2c)}
+#pad{--bs:1;--bo:1}#joy,#fire{opacity:var(--bo)}#joy{scale:var(--bs);transform-origin:0 100%}#fire{scale:var(--bs);transform-origin:100% 100%}#pad.lefty #joy{left:auto;right:calc(18px + env(safe-area-inset-right));transform-origin:100% 100%}#pad.lefty #fire{right:auto;left:calc(18px + env(safe-area-inset-left));transform-origin:0 100%}
 #toast{background:#2b2118;border-color:#ffd23a}.tog em{background:#c9b68e}.tog.on em{background:#4fae3a}#gallery{background:#3f7a35}#modal{background:#2b211899}
 #fire{background:#ff5a2c}#balls s{background:radial-gradient(circle at 38% 35%,#fff 45%,#e8d8b8);box-shadow:0 0 0 2px #2b2118}
 #info,#pct,#mission,#hint{color:#fff;-webkit-text-stroke:.2em #2b2118;paint-order:stroke fill;text-shadow:none}
@@ -20,3 +21,5 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #2b2118}
 .steam{animation:stm 1.6s infinite}@keyframes stm{0%,40%{opacity:0}55%,75%{opacity:1}90%{opacity:0}}
 #title .foot{gap:10px;position:relative}
 .land #title .box{display:grid;grid-template-columns:1fr 1fr;width:min(100%,1000px);align-items:end}.land #title h1{font-size:min(9vw,22vh)}.land #title .goat{width:min(38vw,56vh)}.land .head{align-self:center;padding-top:0!important}
+#result h2,#result h1{word-break:keep-all;text-wrap:balance}
+.panel button .ic,#side .ic{filter:drop-shadow(0 0 1px #2b2118) drop-shadow(0 0 .5px #2b2118)}

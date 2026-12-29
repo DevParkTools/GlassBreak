@@ -14,7 +14,7 @@ if(b>a){coins+=(b-a)*100;toast('⬆️ Lv.'+b+' · 🪙 +'+(b-a)*100);play(snd.c
 function openModal(title,build){
 $('mTitle').textContent=title;const b=$('mBody');b.textContent='';build(b);$('modal').classList.remove('hidden');paused=true;
 }
-function closeModal(){$('modal').classList.add('hidden');paused=!$('settings').classList.contains('hidden');}
+function closeModal(){$('modal').classList.add('hidden');paused=DPSettings.isOpen;}
 const LOGIN=[50,80,120,150,200,250,500];
 function dailyCheck(){
 if(!save||save.login?.day===daySeed())return;
