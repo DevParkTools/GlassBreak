@@ -35,6 +35,7 @@ dummy.position.set(b.trail[i*3],b.trail[i*3+1],b.trail[i*3+2]);dummy.rotation.se
 }
 }
 trail.instanceMatrix.needsUpdate=true;
+Look.step(dt);
 if(!flying&&(balls>0||auto||mode!=='play'||game==='time')){
 const m=pool[0].mesh,u=m.material.uniforms,kind=mode==='play'&&!auto?sel:0,K=BALLS[kind];
 m.visible=true;m.position.set(restX,restY,restZ);m.quaternion.identity();u.uRoll.value=aiming?-.25-py*.3:Math.sin(uTime.value*2.2)*.1;m.rotation.z=aiming?Math.sin(uTime.value*40)*.06*py:0;
@@ -111,6 +112,7 @@ finalMat.uniforms.b2.value=blurA[Math.max(0,levels-1)].texture;
 finalMat.uniforms.uBloom.value=levels?.2/(1+Math.min(1.4,glare*.35)):0;
 finalMat.uniforms.uFlash.value=opt.flash?flashA:0;
 finalMat.uniforms.uChroma.value=opt.flash?chromaA:0;
+finalMat.uniforms.uRad.value=opt.flash&&tier<2&&GFX.on?Math.max(boomA*.6,slowT>0?.4:0,chromaA*.35):0;
 pass(finalMat,null);
 }
 

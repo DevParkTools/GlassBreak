@@ -63,7 +63,7 @@ shards.c=sparks.c=0;shards.mesh.count=sparks.mesh.count=0;clearShots();
 const w=Math.floor(n/10)%10,k=n%10,boss=k===9&&game==='camp';
 seed=game==='daily'?daySeed():game==='camp'||game==='demo'?n*977+31:(Versus.rand()*1e9)|0;
 const W0=game==='camp'?w:ri(0,9);
-curHue=(WORLDS[W0][2]+k*.022)%1;sky.material.uniforms.uHue.value=curHue+.15;
+curHue=(WORLDS[W0][2]+k*.022)%1;sky.material.uniforms.uHue.value=curHue+.15;Look.stage(curHue+.15,W0);
 if(boss){
 art(BOSS_ART);
 for(const x of[-9,9]){col(x,0,5+(w>>1));core(x,5+(w>>1),0);}
