@@ -11,7 +11,7 @@ function versusStage(m) {
 Versus.setup({
   game: 'GlassBreak', title: '염소 박치기 대전', desc: '60초 동안 유리성을 더 많이 부순 염소가 이깁니다. 4만 점마다 상대 화면에 건초가 쏟아집니다.',
   rule: 'score', time: 60, aiScore: [110000, 220000, 400000], aiStep: 100, attackEvery: 40000, attackText: '건초가 쏟아집니다',
-  theme: { accent: '#ff5a2c', accentInk: '#fff', bg: '#fff1cf', ink: '#2b2118', line: '#2b2118', font: 'Title,system-ui,sans-serif' },
+  theme: { accent: '#ff5a2c', accentInk: '#fff', bg: '#fff1cf', ink: '#2b2118', line: '#2b2118', font: 'system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif' },
   getScore: () => score,
   onPrepare: versusStage,
   onStart: () => { paused = false; },

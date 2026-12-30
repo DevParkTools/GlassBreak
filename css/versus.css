@@ -7,5 +7,7 @@
 #vsExit{position:fixed;right:calc(env(safe-area-inset-right,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 5px);z-index:2147480500;display:none;min-width:40px;min-height:40px;margin:0;padding:0 10px;border:2px solid #fff8;border-radius:12px;background:#000a;color:#fff;font:700 15px/1 system-ui,sans-serif;box-shadow:none;cursor:pointer}
 .versus #vsExit{display:block}
 #vsExit.ask{background:#d3202e}
-.versus #lv,.versus #mission,.versus #bCam,.versus #bHome,.versus #bMenu,.versus #bRetry,.versus #bSet,.versus #hint{visibility:hidden}
+.versus #mission,.versus #bCam,.versus #bHome,.versus #bMenu,.versus #bRetry,.versus #bSet,.versus #hint{visibility:hidden}
 .versus #hud{top:44px}
+
+.versus #lv{display:none}

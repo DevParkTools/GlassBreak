@@ -81,13 +81,13 @@ px_[i]+=pvx[i]*dt;py_[i]+=pvy[i]*dt;
 g2.globalAlpha=Math.min(1,pl[i]*3);
 if(k===0){const w=22*Math.abs(Math.cos(age*11+i))+3;g2.drawImage(coinImg,px_[i]-w/2,py_[i]-11,w,22);}
 else if(k===1){g2.fillStyle=PAL[pci[i]];const w=8*Math.cos(age*9+i);g2.fillRect(px_[i]-w/2,py_[i],w||1,12);}
-else{g2.font=FP;g2.lineWidth=5;g2.strokeStyle='#1a0838';g2.strokeText(ptx[i],px_[i],py_[i]);g2.fillStyle=PAL[pci[i]];g2.fillText(ptx[i],px_[i],py_[i]);}
+else{g2.font=FP;g2.lineWidth=3;g2.strokeStyle='#1a0838';g2.strokeText(ptx[i],px_[i],py_[i]);g2.fillStyle=PAL[pci[i]];g2.fillText(ptx[i],px_[i],py_[i]);}
 }
 g2.globalAlpha=1;
 if(show){
 const s=1+Math.max(0,comboPulse)*.35,x=W-64,y=H*(W>H?.42:.36);
 g2.save();g2.translate(x,y);g2.scale(s,s);g2.rotate(-.08);
-g2.font=FB;g2.lineWidth=7;g2.strokeStyle='#2a0b52';
+g2.font=FB;g2.lineWidth=4;g2.strokeStyle='#2a0b52';
 const t=cached('×',combo),c=PAL[combo>=80?7:combo>=50?6:combo>=25?2:1];
 g2.strokeText(t,0,0);g2.fillStyle=c;g2.fillText(t,0,0);
 g2.font=FS;g2.fillStyle='#fff';g2.fillText('COMBO',0,20);
